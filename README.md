@@ -1,4 +1,4 @@
-# Mac Dynamic Wallpaper
+# Mac Dynamic Wallpaper Maker
 
 Build a macOS dynamic wallpaper (`.heic`) from a folder of images. The filenames carry the settings, so there is no config file. (AI generated code).
 
