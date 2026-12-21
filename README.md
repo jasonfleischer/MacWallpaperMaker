@@ -1,6 +1,6 @@
-# make_dynamic_wallpaper
+# Mac Dynamic Wallpaper
 
-Build a macOS dynamic wallpaper (`.heic`) from a folder of images. The filenames carry the settings, so there is no config file.
+Build a macOS dynamic wallpaper (`.heic`) from a folder of images. The filenames carry the settings, so there is no config file. (AI generated code).
 
 ## Install
 
@@ -87,6 +87,3 @@ Don't mix time tokens and sun tokens in one folder. The script exits with an err
 
 macOS reads dynamic wallpaper settings from an XMP block in the HEIC file. The script writes the images as a multi-image HEIC and embeds an `apple_desktop` XMP entry (`h24` for time, `solar` for sun, `apr` for light/dark) containing a base64-encoded binary plist that maps each image to its time or sun position.
 
-## Status
-
-Tested here by generating files in all three modes and decoding the embedded metadata. Not yet confirmed on a real Mac. If macOS rejects a file, the Homebrew tool [`wallpapper`](https://github.com/mczachurski/wallpapper) writes the same format and is a good fallback.
