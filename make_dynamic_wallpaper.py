@@ -7,6 +7,7 @@ filenames carry the parameters.
 Install:   pip3 install pillow-heif
 
 Usage:     python3 make_dynamic_wallpaper.py ./input_images -o MyWallpaper.heic
+           add  -s 2560 1440  to change the output size (default 1920 1080)
 
 FILENAME TOKENS  (separate tokens with _ (or -), any order, examples put them first; a '-' right after az/el is a minus sign, any extension)
     t0630     time of day, 24h HHMM      -> time-based mode  (apple_desktop:h24)
@@ -154,6 +155,8 @@ def main():
     ap.add_argument("folder", type=Path, help="folder of images with parameterized filenames")
     ap.add_argument("-o", "--output", type=Path, default=Path("dynamic_wallpaper.heic"))
     ap.add_argument("-q", "--quality", type=int, default=90, help="HEIC quality 1-100 (default 90)")
+    ap.add_argument("-s", "--size", type=int, nargs=2, default=(1920, 1080),
+                    metavar=("W", "H"), help="output size (default 1920 1080)")
     args = ap.parse_args()
 
     if not args.folder.is_dir():
@@ -188,8 +191,7 @@ def main():
         tag = " [light]" if n == light_idx else (" [dark]" if n == dark_idx else "")
         print(f"  {n}: {i['path'].name}{tag}")
 
-    first = open_rgb(items[0]["path"], None)
-    imgs = [first] + [open_rgb(i["path"], first.size) for i in items[1:]]
+    imgs = [open_rgb(i["path"], tuple(args.size)) for i in items]
 
     plist = build_plist(items, mode, light_idx, dark_idx)
     xmp = build_xmp(mode, plist)

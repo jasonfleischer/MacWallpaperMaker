@@ -16,17 +16,24 @@ Requires Python 3.8+.
 python3 make_dynamic_wallpaper.py ./my_images -o MyWallpaper.heic
 ```
 
+**The default output size is 1920×1080.** Every image is scaled and center-cropped to this size. To use a different size, pass `-s WIDTH HEIGHT`:
+
+```
+python3 make_dynamic_wallpaper.py ./my_images -o MyWallpaper.heic -s 2560 1440
+```
+
 | Option | Description |
 |---|---|
 | `folder` | Folder of images with parameterized filenames |
 | `-o`, `--output` | Output file (default `dynamic_wallpaper.heic`) |
 | `-q`, `--quality` | HEIC quality 1-100 (default 90) |
+| `-s`, `--size` | Output width and height in pixels (default `1920 1080`) |
 
 To use the result, double-click the `.heic` and choose "Set as Wallpaper", or go to System Settings > Wallpaper > Add Photo.
 
 ## Filename tokens
 
-Separate tokens with `_` (any order; the examples put them first). Supported extensions: jpg, jpeg, png, tif, tiff, webp, bmp, heic.
+Separate tokens with `_` or `-` (any order; the examples put them first). A `-` right after `az` or `el` is read as a minus sign. Supported extensions: jpg, jpeg, png, tif, tiff, webp, bmp, heic.
 
 | Token | Meaning |
 |---|---|
@@ -79,7 +86,7 @@ Don't mix time tokens and sun tokens in one folder. The script exits with an err
 
 - In time and sun modes, if no image is tagged `light` or `dark`, the script picks the one closest to noon or highest sun for light, and closest to midnight or lowest sun for dark. It prints which it chose.
 - Only one image can be tagged `light` and one `dark`.
-- Images that differ in size from the first image are resized and cropped to fit. Use same-size images to avoid this.
+- Images that don't match the output size are scaled to fill it and center-cropped. Use images with the same aspect ratio as your output (16:9 by default) to avoid losing any of the picture.
 - The Light still is stored as the primary image, so the file still works as an ordinary wallpaper in apps that ignore the dynamic data.
 - In light/dark mode, any extra images in the folder are ignored.
 
