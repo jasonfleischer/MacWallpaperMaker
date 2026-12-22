@@ -8,7 +8,7 @@ Install:   pip3 install pillow-heif
 
 Usage:     python3 make_dynamic_wallpaper.py ./input_images -o MyWallpaper.heic
 
-FILENAME TOKENS  (separate tokens with _ (or -), any order; a '-' right after az/el is a minus sign, any extension)
+FILENAME TOKENS  (separate tokens with _ (or -), any order, examples put them first; a '-' right after az/el is a minus sign, any extension)
     t0630     time of day, 24h HHMM      -> time-based mode  (apple_desktop:h24)
     az120     sun azimuth in degrees     -> sun-based mode   (apple_desktop:solar)
     el15      sun elevation in degrees   (use together with az; can be negative)
@@ -16,9 +16,9 @@ FILENAME TOKENS  (separate tokens with _ (or -), any order; a '-' right after az
     dark      use as the Dark-mode still image
 
 EXAMPLES
-    Time-based:   dawn_t0600.jpg  day_t1200_light.jpg  dusk_t1830.jpg  night_t0000_dark.jpg
-    Sun-based:    sunrise_az90_el0.png  noon_az180_el70_light.png  night_az0_el-40_dark.png
-    Light/dark:   a_light.png  b_dark.png        (no time or sun tokens = simple appearance pair)
+    Time-based:   t0600_dawn.jpg  t1200_light_day.jpg  t1830_dusk.jpg  t0000_dark_night.jpg
+    Sun-based:    az90_el0_sunrise.png  az180_el70_light_noon.png  az0_el-40_dark_night.png
+    Light/dark:   light_a.png  dark_b.png        (no time or sun tokens = simple appearance pair)
 
 MODE is picked automatically from the tokens. Do not mix t and az/el in one folder.
 If no image is tagged light/dark in a time or sun mode, the script picks the image

@@ -26,7 +26,7 @@ To use the result, double-click the `.heic` and choose "Set as Wallpaper", or go
 
 ## Filename tokens
 
-Separate tokens with `_` (any order). Supported extensions: jpg, jpeg, png, tif, tiff, webp, bmp, heic.
+Separate tokens with `_` (any order; the examples put them first). Supported extensions: jpg, jpeg, png, tif, tiff, webp, bmp, heic.
 
 | Token | Meaning |
 |---|---|
@@ -47,10 +47,10 @@ The script picks the mode from the tokens it finds.
 Every image needs a `tHHMM` token.
 
 ```
-dawn_t0600.jpg
-day_t1200.png
-dusk_t1830.png
-night_t0000_dark.png
+t0600_dawn.jpg
+t1200_day.png
+t1830_dusk.png
+t0000_dark_night.png
 ```
 
 ### Sun position
@@ -58,10 +58,10 @@ night_t0000_dark.png
 Every image needs both `az` and `el`. This mode follows the real sun position, so it needs Location Services turned on.
 
 ```
-sunrise_az90_el0.png
-noon_az180_el70_light.png
-sunset_az270_el-5.png
-night_az0_el-40_dark.png
+az90_el0_sunrise.png
+az180_el70_light_noon.png
+az270_el-5_sunset.png
+az0_el-40_dark_night.png
 ```
 
 ### Light/dark pair
@@ -69,8 +69,8 @@ night_az0_el-40_dark.png
 Exactly one `light` and one `dark` image, no time or sun tokens.
 
 ```
-a_light.png
-b_dark.png
+light_a.png
+dark_b.png
 ```
 
 Don't mix time tokens and sun tokens in one folder. The script exits with an error if you do.
