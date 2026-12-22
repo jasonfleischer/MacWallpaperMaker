@@ -13,13 +13,13 @@ Requires Python 3.8+.
 ## Usage
 
 ```
-python3 make_dynamic_wallpaper.py ./my_images -o MyWallpaper.heic
+python3 make_dynamic_wallpaper.py ./input_images -o MyWallpaper.heic
 ```
 
 **The default output size is 1920×1080.** Every image is scaled and center-cropped to this size. To use a different size, pass `-s WIDTH HEIGHT`:
 
 ```
-python3 make_dynamic_wallpaper.py ./my_images -o MyWallpaper.heic -s 2560 1440
+python3 make_dynamic_wallpaper.py ./input_images -o MyWallpaper.heic -s 2560 1440
 ```
 
 | Option | Description |
